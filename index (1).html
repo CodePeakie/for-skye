@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 9 Month Anniversary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,500&family=Lora:ital,wght@0,400;0,500;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #101B2D;
+    --navy-2: #17263D;
+    --parchment: #E4D9BE;
+    --parchment-2: #D8C9A3;
+    --ink: #1E2A2C;
+    --cream: #F2ECD9;
+    --brass: #C9A24B;
+    --wax: #8C2F2F;
+    --teal: #2F6B65;
+    --lavender: #9B7FC9;
+    --lavender-deep: #5B3E7D;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background: var(--navy);
+    color: var(--cream);
+    font-family:'Lora', serif;
+    overflow-x:hidden;
+  }
+
+  h1,h2{ font-family:'Cormorant Garamond', serif; margin:0; }
+
+  .stamp{
+    font-family:'Special Elite', monospace;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{
+    opacity:0;
+    transform: translateY(26px);
+    transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal.in-view{ opacity:1; transform:none; }
+
+  /* ================= HERO ================= */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding: 6vh 6vw;
+    background: radial-gradient(ellipse at 50% 30%, var(--navy-2), var(--navy) 70%);
+    overflow:hidden;
+  }
+
+  .star{
+    position:absolute;
+    width:2px; height:2px;
+    background: var(--cream);
+    border-radius:50%;
+    animation: twinkle 3s ease-in-out infinite;
+  }
+  @keyframes twinkle{
+    0%,100%{ opacity:0.1; transform: scale(0.8); }
+    50%{ opacity:1; transform: scale(1.4); }
+  }
+
+  /* Kompass in Lavender-Purple mit sanftem Pulsieren */
+  .compass{
+    position:absolute;
+    width: min(70vw, 480px);
+    height: min(70vw, 480px);
+    top: 6%;
+    left:50%;
+    transform: translateX(-50%);
+    opacity:0.25;
+    animation: spin 60s linear infinite, pulseCompass 4s ease-in-out infinite;
+  }
+  @keyframes spin{ to{ transform: translateX(-50%) rotate(360deg); } }
+  @keyframes pulseCompass{
+    0%, 100% { filter: drop-shadow(0 0 8px rgba(155,127,201,0.2)); }
+    50% { filter: drop-shadow(0 0 22px rgba(155,127,201,0.6)); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    animation: floatTitle 6s ease-in-out infinite;
+  }
+  @keyframes floatTitle{
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .hero-title{
+    font-size: clamp(2.2rem, 7.5vw, 4.8rem);
+    font-weight:700;
+    letter-spacing: 0.01em;
+    text-shadow: 0 4px 40px rgba(155,127,201,0.65);
+  }
+
+  .hero-sub{
+    margin-top:1.4rem;
+    display:inline-block;
+    border: 1px solid var(--lavender);
+    color: var(--lavender);
+    padding: 0.4em 0.9em;
+    font-size: 0.75rem;
+    background: rgba(155,127,201,0.05);
+  }
+
+  /* ================= LETTER ================= */
+  .letter{
+    background: var(--parchment);
+    color: var(--ink);
+    padding: 12vh 6vw 14vh;
+    display:flex;
+    justify-content:center;
+  }
+
+  .journal-page{
+    max-width: 620px;
+    width:100%;
+    background: rgba(255,255,255,0.25);
+    border: 1px solid rgba(91,62,125,0.3);
+    padding: clamp(1.6rem, 5vw, 3.2rem);
+    position:relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transition: transform 0.4s ease;
+  }
+  .journal-page:hover {
+    transform: translateY(-3px);
+  }
+
+  .chapter-label{
+    font-family:'Special Elite', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--lavender-deep);
+    margin-bottom: 1.6rem;
+  }
+
+  .love-text{
+    font-size: clamp(1.05rem, 2.4vw, 1.25rem);
+    line-height:1.85;
+    white-space:pre-wrap;
+  }
+
+  .signature{
+    margin-top: 2.2rem;
+    font-family:'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.4rem;
+    color: var(--lavender-deep);
+  }
+
+  .handwritten{
+    font-family:'Caveat', cursive;
+    font-size: 1.9rem;
+    font-weight:700;
+  }
+
+  /* ================= GALLERY ================= */
+  .gallery{
+    background: linear-gradient(var(--navy-2), var(--navy));
+    padding: 12vh 6vw 10vh;
+  }
+
+  /* Part Two in reiner weißer Farbe mit leuchtendem Schimmer */
+  .gallery .chapter-label{ 
+    color: #FFFFFF; 
+    text-align: center; 
+    margin-bottom: 2.2rem; 
+    text-shadow: 0 0 12px rgba(255,255,255,0.4);
+  }
+
+  .countdown-box{
+    max-width: 640px;
+    margin: 0 auto;
+    text-align:center;
+    background: rgba(155,127,201,0.07);
+    border: 1px solid rgba(155,127,201,0.35);
+    padding: clamp(1.8rem, 5vw, 3rem);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    animation: floatBox 7s ease-in-out infinite;
+  }
+  @keyframes floatBox {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+
+  .countdown-label{
+    font-family:'Special Elite', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    color: var(--lavender);
+    margin: 0 0 1.8rem;
+    line-height: 1.6;
+  }
+  
+  .countdown-label .break-line {
+    display: block;
+    margin-top: 0.3rem;
+  }
+
+  .countdown-grid{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.8rem;
+  }
+
+  .countdown-cell{
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(155,127,201,0.3);
+    padding: 1rem 0.4rem;
+    transition: all 0.3s ease;
+  }
+  .countdown-cell:hover {
+    background: rgba(155,127,201,0.12);
+    border-color: var(--lavender);
+    transform: scale(1.03);
+  }
+  .countdown-cell span{
+    display:block;
+    font-family: 'Lora', serif;
+    font-size: clamp(1.5rem, 5vw, 2.3rem);
+    font-weight: 500;
+    color: var(--cream);
+    line-height:1;
+  }
+  .countdown-cell small{
+    font-family:'Special Elite', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--lavender);
+    opacity:0.85;
+  }
+
+  .countdown-done{
+    margin-top: 1.6rem;
+    font-family:'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.6rem;
+    color: var(--lavender);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="hero">
+    <!-- Kompass in Lavendel-Farbe -->
+    <svg class="compass" viewBox="0 0 200 200" aria-hidden="true">
+      <circle cx="100" cy="100" r="90" fill="none" stroke="#9B7FC9" stroke-width="1.5"></circle>
+      <circle cx="100" cy="100" r="68" fill="none" stroke="#9B7FC9" stroke-width="1"></circle>
+      <line x1="100" y1="6" x2="100" y2="28" stroke="#9B7FC9" stroke-width="2"></line>
+      <line x1="100" y1="172" x2="100" y2="194" stroke="#9B7FC9" stroke-width="2"></line>
+      <line x1="6" y1="100" x2="28" y2="100" stroke="#9B7FC9" stroke-width="2"></line>
+      <line x1="172" y1="100" x2="194" y2="100" stroke="#9B7FC9" stroke-width="2"></line>
+      <polygon points="100,38 113,100 100,162 87,100" fill="#9B7FC9"></polygon>
+    </svg>
+
+    <div class="hero-content">
+      <h1 class="hero-title">Happy 9 Month Anniversary!</h1>
+      <div class="hero-sub stamp">sukhman &amp; skye</div>
+    </div>
+  </section>
+
+  <!-- ================= LETTER ================= -->
+  <section class="letter">
+    <div class="journal-page reveal in-view">
+      <p class="chapter-label">part one</p>
+      <p class="love-text">My Dear Skye, 
+
+It's already been 9 months! aww,  just 3 more to go until we reach our 1 year mark! I'm so happy that we stayed together, especially after things got hard between us. I promise to always stay by your side, no matter what happens.
+
+I love absolutely everything about you: your smile, your eyes, your personality, the way you make me feel loved and all the little things that make you, you. Because I truly care about you, I hope you never hesitate to tell me when something is bothering you. I will always be here for you and will never judge you.
+
+I love you so much, Skye 💗</p>
+      <p class="signature"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-4px; margin-right:6px;"><polygon points="12,2 14.9,9.1 22,9.5 16.5,14.3 18.2,21.3 12,17.3 5.8,21.3 7.5,14.3 2,9.5 9.1,9.1" fill="var(--lavender)"></polygon></svg>- <span class="handwritten">sukhman</span></p>
+      
+    </div>
+  </section>
+
+  <!-- ================= GALLERY / COUNTDOWN ================= -->
+  <section class="gallery">
+    <!-- Part Two in Weiß -->
+    <p class="chapter-label stamp reveal in-view">part two</p>
+
+    <div class="countdown-box reveal in-view">
+      <p class="countdown-label">Counting down to our first anniversary<span class="break-line">November 4, 2026</span></p>
+      <div class="countdown-grid">
+        <div class="countdown-cell"><span id="cdDays">--</span><small>days</small></div>
+        <div class="countdown-cell"><span id="cdHours">--</span><small>hrs</small></div>
+        <div class="countdown-cell"><span id="cdMins">--</span><small>mins</small></div>
+        <div class="countdown-cell"><span id="cdSecs">--</span><small>secs</small></div>
+      </div>
+      <p id="cdDone" class="countdown-done" style="display:none;">happy anniversary, skye! 💜</p>
+    </div>
+  </section>
+
+<script>
+  // ================= VISUALS & ANIMATIONS =================
+  // scatter stars in hero
+  const hero = document.getElementById('hero');
+  for(let i=0;i<85;i++){
+    const s = document.createElement('span');
+    s.className = 'star';
+    s.style.top = Math.random()*100+'%';
+    s.style.left = Math.random()*100+'%';
+    s.style.animationDelay = (Math.random()*3.5)+'s';
+    s.style.animationDuration = (2 + Math.random()*3)+'s';
+    hero.appendChild(s);
+  }
+
+  // scroll reveal
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in-view'); });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // live countdown to the 1 year anniversary (Nov 4, 2026)
+  const anniversary = new Date('2026-11-04T00:00:00');
+  function updateCountdown(){
+    const now = new Date();
+    const diff = anniversary - now;
+    if(diff <= 0){
+      document.querySelector('.countdown-grid').style.display = 'none';
+      document.getElementById('cdDone').style.display = 'block';
+      return;
+    }
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    document.getElementById('cdDays').textContent = d;
+    document.getElementById('cdHours').textContent = String(h).padStart(2,'0');
+    document.getElementById('cdMins').textContent = String(m).padStart(2,'0');
+    document.getElementById('cdSecs').textContent = String(s).padStart(2,'0');
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+</html>
